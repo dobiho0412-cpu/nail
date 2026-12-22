@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>지우 네일</title>
+<meta name="claude:search" content="초등학생이 네일아티스트가 되어 보는 진로 체험 사이트. 손님의 부탁을 듣고 손톱에 색을 바르고, 스티커·무늬·그러데이션·선·붓으로 꾸미고, 램프에 구운 뒤 완성 작품을 전시한다. 민트색 화면에 커다란 손 그림이 있는 네일숍 놀이 게임. Nail salon game, nail art maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#20131a);--ink:light-dark(#33121f,#ffeef3);--soft:light-dark(#ffe6ed,#3a222d);--line:light-dark(#efc3d0,#6b4352);--red:#cf1f4b;--redink:light-dark(#b8143d,#ff9db5);--mint:light-dark(#8fdccb,#1d6a60);--mint2:light-dark(#6fcab6,#164f48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.jua,button{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400}
+h1,h2,h3,p{margin:0}h2{font-size:27px;line-height:1.2}h3{font-size:19px;line-height:1.3}
+button,input{font-size:17px;color:inherit}
+button{min-height:46px;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:6px 14px;cursor:pointer;line-height:1.2}
+button.go{background:var(--red);border-color:var(--red);color:#fff;font-size:20px;min-height:54px}
+button[aria-pressed=true]{border-color:var(--red);background:var(--soft);box-shadow:inset 0 0 0 1px var(--red)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1b6fe0;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-block:12px}
+h1{font-size:36px;line-height:1.05}
+#steps{display:flex;gap:6px;margin:0;padding:0;list-style:none;flex:1 1 340px}
+#steps li{flex:1}
+#steps button{width:100%;border-color:#ffffff80;background:none;color:#fff;padding:4px;box-shadow:none}
+#steps button[aria-current=step]{background:#fff;color:#a90f36;border-color:#fff}
+#steps button:disabled{opacity:.7;border-style:dashed}
+#play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);background:var(--mint2)}
+#stage{position:sticky;top:0;height:min(100vh,820px);min-height:430px;overflow:hidden;background:linear-gradient(var(--mint) 0 72%,var(--mint2) 72%)}
+#stage svg.main{overflow:visible;display:block;width:100%;height:100%}
+#tip{position:absolute;left:12px;right:12px;top:10px;text-align:center;pointer-events:none}
+#tip span{display:inline-block;background:#fff;color:#33121f;border-radius:18px;padding:5px 16px;font:18px/1.35 Jua,"Noto Sans KR",sans-serif}
+#back{position:absolute;right:12px;bottom:12px}
+#panel{background:var(--bg);padding:20px max(16px,2vw) 24px;display:grid;gap:16px;align-content:start}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>button{flex:1 1 auto}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.sw button{padding:0;height:52px;border:0;background:none;box-shadow:none;border-radius:10px}
+.sw button[aria-pressed=true]{background:var(--soft);box-shadow:0 0 0 3px var(--red)}
+.sw svg{height:48px;width:36px;display:block;margin:auto}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.dots button[aria-pressed=true]{box-shadow:0 0 0 3.5px var(--red)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.pick button{padding:6px 2px;font-size:15px}.pick svg{display:block;width:34px;height:34px;margin:0 auto 2px}
+.fing{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fing button{padding:5px 0;font-size:15px}.fing svg{display:block;height:44px;width:34px;margin:auto}
+.guest{background:var(--soft);border-radius:18px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:4px 12px;align-items:center}
+.guest>svg{width:64px;height:64px;grid-row:span 2}
+.guest ul{grid-column:1/-1;margin:4px 0 0;padding:0;list-style:none}
+.guest li{display:flex;gap:8px;align-items:center}
+.guest li svg{width:22px;height:22px;flex:none}
+label.mk{display:flex;align-items:center;gap:10px}
+input[type=color]{width:56px;height:46px;padding:3px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+input[type=text]{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 12px}
+#mol{width:100%;max-height:130px;background:light-dark(#efe7ff,#2c2050);border-radius:14px;display:block}
+.small{font-size:15px}
+@media(max-width:660px){#play{grid-template-columns:minmax(0,1fr)}#stage{height:46vh;min-height:330px;z-index:2}h1{font-size:30px}#steps button{font-size:15px}#tip span{font-size:16px}}
+@keyframes tw{50%{transform:scale(.55)}}.tw{animation:tw 1.6s infinite;transform-box:fill-box;transform-origin:center}
+#lhand{transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+</style>
+<header><div class="wrap"><h1>지우 네일</h1><ol id="steps"></ol></div></header>
+<main>
+<section id="play" aria-label="네일아트 체험">
+<div id="stage"><div id="pic"></div><p id="tip" aria-live="polite"><span></span></p><button id="back" hidden>손 전체 보기</button></div>
+<div id="panel"></div>
+</section>
+<style>
+#show{padding-block:36px 44px}
+#show .head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#wall figure{margin:0;background:var(--mint);border-radius:16px;padding:14px 12px 12px;text-align:center}
+#wall svg{width:100%;height:92px}
+#wall figcaption{background:var(--bg);border-radius:10px;padding:6px 8px;overflow-wrap:anywhere}
+#wall .no{grid-column:1/-1;border:2px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center}
+#job{background:var(--soft);padding-block:40px 48px}
+#job .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px 36px;margin-top:20px}
+#job h3{font-size:22px;margin-bottom:6px;color:var(--redink)}
+#job ul{margin:0;padding-left:20px}
+footer{background:var(--red);color:#fff;padding-block:18px;font:18px/1.4 Jua,sans-serif}
+</style>
+<section id="show"><div class="wrap"><div class="head"><h2>오늘의 작품 전시</h2><button id="clear" hidden>전시 비우기</button></div><div id="wall"></div></div></section>
+<section id="job"><div class="wrap"><h2>네일아티스트는 어떤 일을 할까?</h2><div class="g">
+<div><h3>하는 일</h3><ul><li>손님이 원하는 것을 잘 듣고 디자인을 정해요.</li><li>손톱을 깨끗하고 건강하게 다듬어요.</li><li>색을 바르고, 그림과 장식으로 꾸며요.</li><li>도구를 깨끗이 소독해요.</li></ul></div>
+<div><h3>필요한 힘</h3><ul><li>작은 곳에 꼼꼼히 집중하는 힘</li><li>어울리는 색을 찾는 눈</li><li>손님의 말을 귀 기울여 듣는 마음</li></ul></div>
+<div><h3>되는 방법</h3><p>우리나라에는 ‘미용사(네일)’ 국가 자격증이 있어요. 필기시험과 실기시험에 모두 합격해야 해요. 미용 고등학교나 대학의 미용 학과, 학원에서 배울 수 있어요.</p></div>
+<div><h3>꼭 기억해요</h3><p>진짜 젤은 피부에 닿으면 가렵거나 알레르기가 생길 수 있고, 램프 빛도 피부에 오래 쬐면 좋지 않아요. 집에서 혼자 따라 하지 마세요.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">지우 네일 · 네일아티스트 진로 체험 부스</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=[['엄지',195,455,-40,195,68],['검지',215,335,-9,225,62],['중지',285,320,-2,258,64],['약지',355,326,5,232,60],['새끼',420,352,14,176,54]];
+const COL=[['체리 빨강','#d3183f'],['코랄','#ff6f61'],['귤색','#ff9a3c'],['레몬','#ffd83d'],['연두','#a6d854'],['초록','#2f9e62'],['민트','#66d1bd'],['하늘','#6cc5f5'],['파랑','#2b6fdc'],['남색','#22306e'],['보라','#8a55c9'],['연보라','#c9aef0'],['딸기 우유','#ffb0c8'],['진분홍','#f0468a'],['초콜릿','#74452f'],['베이지','#e5bfa0'],['하양','#ffffff'],['검정','#26222a']];
+const DC=['#ffffff','#26222a','#d3183f','#f0468a','#ffd83d','#2f9e62','#2b6fdc','#8a55c9','#f3c55b'];
+const SKIN=['#ffdcc4','#f3c09a','#c98d62','#8a5a3c'];
+const SHAPE={round:'둥근 모양',square:'네모 모양',almond:'아몬드 모양'};
+const star=(r,q=.45,n=5)=>Array.from({length:n*2},(_,i)=>{const k=i%2?r*q:r,a=Math.PI*i/n-Math.PI/2;return (k*Math.cos(a)).toFixed(1)+','+(k*Math.sin(a)).toFixed(1)}).join(' ');
+const ring=(n,r,f)=>Array.from({length:n},(_,i)=>f(r*Math.sin(i*2*Math.PI/n),-r*Math.cos(i*2*Math.PI/n))).join('');
+const ST={
+heart:['하트',c=>`<path fill="${c}" d="M0 7.5C-11 0-8.5-8-4-7.5-1.500-7.200 0-5 0-4 0-5 1.500-7.200 4-7.500 8.500-8 11 0 0 7.500Z"/>`],
+star:['별',c=>`<polygon fill="${c}" stroke="${c}" stroke-width="1.500" stroke-linejoin="round" points="${star(8)}"/>`],
+flower:['꽃',c=>ring(5,4.6,(x,y)=>`<circle cx="${x}" cy="${y}" r="3.700" fill="${c}"/>`)+`<circle r="2.600" fill="${c=='#ffd83d'?'#ff9a3c':'#ffd83d'}"/>`],
+ribbon:['리본',c=>`<path fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round" d="M0 0-8-5V5ZM0 0 8-5V5Z"/><circle r="2.800" fill="${c}" stroke="#0003"/>`],
+moon:['달',c=>`<path fill="${c}" d="M3-7.500A7.700 7.700 0 1 0 6.500 4 6.500 6.500 0 0 1 3-7.500Z"/>`],
+gem:['보석',c=>`<path fill="${c}" stroke="#fff" stroke-width=".8" d="M-5-6H5L8-2 0 7.500-8-2Z"/><path fill="#fff9" d="M-5-6H0L-3-2H-8Z"/><path fill="none" stroke="#fff" stroke-width=".8" d="M-8-2H8M-3-2 0 7.500 3-2 0-6Z"/>`],
+snow:['눈꽃',c=>[0,60,120].map(a=>`<path transform="rotate(${a})" fill="none" stroke="${c}" stroke-width="1.700" stroke-linecap="round" d="M0-8V8M-2.500-7 0-4.500 2.500-7M-2.500 7 0 4.500 2.500 7"/>`).join('')],
+paw:['발바닥',c=>`<g fill="${c}"><ellipse cy="3.500" rx="4.800" ry="4"/><circle cx="-6" cy="-1" r="2"/><circle cx="-2.300" cy="-4.500" r="2.200"/><circle cx="2.300" cy="-4.500" r="2.200"/><circle cx="6" cy="-1" r="2"/></g>`],
+cherry:['체리',c=>`<path fill="none" stroke="#2f7d3c" stroke-width="1.300" d="M-4 3Q-2-5 3-8 4-2 4 4"/><circle cx="-4" cy="4" r="3.600" fill="${c}"/><circle cx="4" cy="5" r="3.600" fill="${c}"/><circle cx="-5" cy="3" r="1" fill="#fffb"/><circle cx="3" cy="4" r="1" fill="#fffb"/>`]};
+const PT={none:['없음',()=>''],
+french:['프렌치',c=>`<path fill="${c}" d="M-40-50H40V12Q0-6-40 12Z"/>`],
+grad:['그러데이션',(c,id)=>`<linearGradient id="${id}g" x1="0" x2="0" y1="0" y2="1"><stop offset=".12" stop-color="${c}"/><stop offset=".85" stop-color="${c}" stop-opacity="0"/></linearGradient><rect x="-40" y="-30" width="80" height="96" fill="url(#${id}g)"/>`],
+stripe:['줄무늬',c=>`<path stroke="${c}" stroke-width="5" d="${[-20,-6,8,22,36,50,64].map(y=>`M-40 ${y+12}L40 ${y-12}`).join('')}"/>`],
+dot:['물방울',c=>[-20,-8,4,16,28,40,52].map((y,j)=>[-20,-7,6,19].map(x=>`<circle cx="${x+(j%2)*6.500-2}" cy="${y}" r="2.900" fill="${c}"/>`).join('')).join('')],
+check:['체크',c=>`<path stroke="${c}" stroke-opacity=".6" stroke-width="6" d="M-10-40V70M10-40V70M-40-6H40M-40 14H40M-40 34H40M-40 54H40"/>`],
+glitter:['반짝이',c=>Array.from({length:70},(_,i)=>{const x=(i*37.7)%56-28,y=(i*23.3)%92-28;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.7+(i*7%5)*.28).toFixed(1)}" fill="${i%3?c:'#fff'}"/>`}).join('')],
+half:['반반',c=>`<path fill="${c}" d="M-40-50H40L-40 60Z"/>`]};
+const GD={down:['위아래','x1="0" y1="0" x2="0" y2="1"'],side:['옆으로','x1="0" y1="0" x2="1" y2="0"'],diag:['비스듬히','x1="0" y1="0" x2="1" y2="1"']};
+const GP=[['바다','#66d1bd','#2b6fdc'],['노을','#ffd83d','#f0468a'],['딸기 우유','#ffffff','#ffb0c8'],['포도','#c9aef0','#8a55c9'],['밤하늘','#22306e','#c9aef0'],['새싹','#ffd83d','#2f9e62']];
+const LK={solid:'곧은 선',dash:'끊어진 선',dot:'점선',wave:'물결 선'};
+const hsl=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;return[d?((M==r?(g-b)/d:M==g?2+(b-r)/d:4+(r-g)/d)*60+360)%360:0,d,M]};
+const blue=h=>{const[a,d]=hsl(h);return a>=185&&a<=250&&d>.15},pink=h=>{const[a,d,v]=hsl(h);return a>=315&&a<=348&&d>.12&&v>.7};
+const cnt=(N,id)=>N.reduce((n,x)=>n+x.items.filter(i=>i.id==id).length,0),cols=(N,f)=>N.filter(x=>(x.gr?[x.gr.a,x.gr.b]:[x.color]).some(c=>c&&f(c))).length;
+const full=['손톱 다섯 개 모두 색칠하기',N=>N.every(x=>x.color)];
+const GUEST=[
+{n:'바다 여행 손님',s:'내일 바다에 가요! 시원한 파란색 손톱이 좋아요.',h:'#2b6fdc',t:'#ffd83d',c:[full,['하늘·파랑·남색 손톱 3개 이상',N=>cols(N,blue)>2]]},
+{n:'생일 파티 손님',s:'오늘 제 생일이에요. 별처럼 반짝이게 해 주세요!',h:'#74452f',t:'#f0468a',c:[full,['반짝이 무늬 1개 이상',N=>N.some(x=>x.pat=='glitter')],['별 스티커 2개 이상',N=>cnt(N,'star')>1]]},
+{n:'할머니 손님',s:'나는 꽃을 참 좋아해요. 고운 분홍색이면 더 좋고요.',h:'#cfc8d2',t:'#8a55c9',c:[full,['분홍색 손톱 2개 이상',N=>cols(N,pink)>1],['꽃 스티커 3개 이상',N=>cnt(N,'flower')>2]]},
+{n:'겨울 축제 손님',s:'눈 내리는 겨울 느낌으로 꾸며 주세요.',h:'#26222a',t:'#2f9e62',c:[full,['눈꽃 스티커 3개 이상',N=>cnt(N,'snow')>2],['그러데이션 손톱 1개 이상',N=>N.some(x=>x.gr||x.pat=='grad')]]},
+{n:'자유 디자인',s:'선생님 마음대로 멋지게 해 주세요. 믿을게요!',h:'#d3183f',t:'#66d1bd',c:[full]}];
+const fresh=g=>({step:1,guest:g,shape:'round',skin:0,sel:1,zoom:false,color:'#d3183f',tool:'st',stick:'heart',size:1.1,dc:'#ffffff',bw:3,ga:'#66d1bd',gb:'#2b6fdc',gd:'down',lk:'solid',top:'shine',phase:'out',cured:false,hung:false,name:'',title:'',nails:F.map(()=>({color:'',pat:'none',pc:'#ffffff',items:[]}))});
+let S,hist=[],raf=0,vb=[0,-40,600,680],vraf=0,draw=null;
+let wall=[];try{wall=JSON.parse(localStorage.getItem('jiu-nail-wall'))||[]}catch(e){}
+
+const npath=(w,sh)=>{const h=w*.37,b=62,t=sh=='almond'?-14:sh=='square'?-10:-8;
+const top={round:`L${h} ${t+24}Q${h} ${t} 0 ${t}Q${-h} ${t} ${-h} ${t+24}`,square:`L${h} ${t+6}Q${h} ${t} ${h-6} ${t}L${-h+6} ${t}Q${-h} ${t} ${-h} ${t+6}`,almond:`L${h} 26C${h} 6 9 ${t-8} 0 ${t-8}C-9 ${t-8} ${-h} 6 ${-h} 26`}[sh];
+return `M${-h} ${b-20}Q${-h} ${b} 0 ${b}Q${h} ${b} ${h} ${b-20}${top}Z`};
+const item=i=>i.pts?`<path fill="none"${i.lk=='dash'?` stroke-dasharray="${i.w*2.4} ${i.w*2.2}"`:i.lk=='dot'?` stroke-dasharray="0 ${i.w*1.9}"`:''} stroke="${i.c}" stroke-width="${i.w}" stroke-linecap="round" stroke-linejoin="round" d="${dOf(i)}"/>`:`<g transform="translate(${i.x} ${i.y}) scale(${i.s})">${ST[i.id][1](i.c)}</g>`;
+const line=p=>'M'+p.map(a=>a.join(' ')).join('L')+(p.length<2?'l.01 0':'');
+const dOf=i=>{if(i.lk!='wave'||i.pts.length<2)return line(i.pts);const[[a,b],[c,d]]=i.pts,L=Math.hypot(c-a,d-b)||1,n=Math.max(2,Math.round(L/7)),ux=(c-a)/L,uy=(d-b)/L;let p=`M${a} ${b}`;for(let k=0;k<n;k++){const m=(k+.5)*L/n,e=(k+1)*L/n,h=k%2?-6:6;p+=`Q${(a+ux*m-uy*h).toFixed(1)} ${(b+uy*m+ux*h).toFixed(1)} ${(a+ux*e).toFixed(1)} ${(b+uy*e).toFixed(1)}`}return p};
+const nail=(n,w,sh,id,top)=>{const d=npath(w,sh),h=w*.37;return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#0002" transform="translate(2.500 2.500)"/><g clip-path="url(#${id})"><path d="${d}" fill="${n.color||'#f9d3cb'}"/>${n.color?'':`<ellipse cy="64" rx="${h*.8}" ry="15" fill="#fff8"/><path fill="#fff9" d="M-40-40H40V4Q0-8-40 4Z"/>`}${n.gr?`<linearGradient id="${id}r" ${GD[n.gr.d][1]}><stop offset=".12" stop-color="${n.gr.a}"/><stop offset=".88" stop-color="${n.gr.b}"/></linearGradient><path d="${d}" fill="url(#${id}r)"/>`:''}${PT[n.pat][1](n.pc,id)}<g class="its">${n.items.map(item).join('')}</g><path fill="#fff" opacity="${top=='matte'?.1:n.color?.5:.28}" d="M${-h*.72} 8Q${-h*.8} 30 ${-h*.62} 46Q${-h*.4} 48 ${-h*.42} 30Q${-h*.45} 14 ${-h*.3} 4Q${-h*.6} 0 ${-h*.72} 8Z"/></g><path d="${d}" fill="none" stroke="#0000002e" stroke-width="1.200"/>`};
+const hand=(N,o,pre,ui)=>{const sk=SKIN[o.skin||0];return `<g fill="${sk}"><path d="M186 330C172 395 135 430 150 490 170 560 212 590 218 760V1300H424V760C428 600 452 520 449 350Z"/>${F.map(([,x,y,a,l,w])=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-w/2}" y="${-l}" width="${w}" height="${l+70}" rx="${w/2}"/></g>`).join('')}</g><g fill="none" stroke="#7a2f1c" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"><path d="M249 325V368M320 320V362M388 332V368M214 440Q232 462 226 500"/>${F.map(([,x,y,a,l,w])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M${-w*.24} ${-l*.47}Q0 ${-l*.47-7} ${w*.24} ${-l*.47}M${-w*.18} ${-l*.47+9}Q0 ${-l*.47+4} ${w*.18} ${-l*.47+9}"/>`).join('')}</g>`+F.map(([k,x,y,a,l,w],i)=>`<g data-nail="${i}" transform="translate(${x} ${y}) rotate(${a}) translate(0 ${-l})"${ui?` style="cursor:pointer;touch-action:${S.step==2&&S.zoom&&i==S.sel?'none':'pan-y'}"`:''}>${ui?`<rect x="${-w/2}" y="-24" width="${w}" height="96" fill="transparent"/>`:''}${ui&&i==S.sel&&!S.zoom?`<path d="${npath(w+14,o.shape)}" fill="none" stroke="#fff" stroke-width="5"/>`:''}${nail(N[i],w,o.shape,pre+i,o.top)}</g>`).join('')};
+const bottle=(c,x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="50" cy="152" rx="52" ry="9" fill="#0002"/><path fill="#33222c" d="M34 0H66L70 66H30Z"/><path fill="#fff3" d="M38 4H46L43 62H35Z"/><rect y="62" width="100" height="90" rx="24" fill="${c}"/><path fill="#0002" d="M76 62A24 24 0 0 1 100 86V128A24 24 0 0 1 76 152Q88 108 76 62Z"/><rect x="13" y="78" width="11" height="54" rx="5.500" fill="#fff9"/><rect x="28" y="96" width="46" height="30" rx="5" fill="#fff"/><text x="51" y="116" text-anchor="middle" font-size="13" fill="#b8143d" font-family="Jua">지우</text></g>`;
+const face=g=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${g.t}"/><path fill="${g.h}" d="M11 54V29A21 21 0 0 1 53 29V54Z"/><circle cx="32" cy="34" r="16" fill="#ffdcc4"/><path fill="${g.h}" d="M15 33Q17 14 34 15 49 16 49 33 38 31 34 22 28 31 15 33Z"/><circle cx="26" cy="36" r="2" fill="#33121f"/><circle cx="38" cy="36" r="2" fill="#33121f"/><path fill="none" stroke="#b8143d" stroke-width="2" stroke-linecap="round" d="M27 42Q32 47 37 42"/></svg>`;
+const tick=k=>`<svg viewBox="0 0 22 22" aria-label="${k?'완료':'아직'}"><circle cx="11" cy="11" r="9.500" fill="${k?'#1f8a5b':'none'}" stroke="${k?'#1f8a5b':'currentColor'}" stroke-width="1.500"/>${k?'<path fill="none" stroke="#fff" stroke-width="2.500" d="M6 11.500 10 15 16 7.500"/>':''}</svg>`;
+const ic=s=>`<svg viewBox="-11 -11 22 22"><circle r="11" fill="#e58aa6"/><g transform="scale(.92)">${s}</g></svg>`;
+const mini=(n,i,p,o)=>`<svg viewBox="-28 -26 56 94">${nail(n,F[i][5],o.shape,p+i,o.top)}</svg>`;
+
+function lamp(){return `<svg class="main" viewBox="0 -40 600 680" role="img" aria-label="젤 램프와 손"><rect x="30" y="40" width="540" height="450" rx="70" fill="#fff"/><rect x="62" y="130" width="476" height="360" rx="34" fill="#3a2858"/><rect id="glow" x="62" y="130" width="476" height="360" rx="34" fill="#8d5bff" opacity="0"/><g id="leds" fill="#75619b">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${108+i*64}" cy="152" r="10"/>`).join('')}</g><g id="beam" fill="#e2d2ff" opacity="0">${[0,1,2,3,4,5,6].map(i=>`<path opacity=".3" d="M${100+i*64} 156H${116+i*64}L${142+i*64} 490H${74+i*64}Z"/>`).join('')}</g><g id="lhand" style="transform:translate(110px,${S.phase=='out'||S.phase=='done'?440:176}px) scale(.64)">${hand(S.nails,S,'l')}</g><rect x="205" y="58" width="190" height="60" rx="16" fill="#33222c"/><text id="sec" x="300" y="100" text-anchor="middle" font-size="36" fill="#8ff0d8" font-family="Jua">${S.phase=='done'?'완료!':'60초'}</text><text x="118" y="100" text-anchor="middle" font-size="25" fill="#b8143d" font-family="Jua">지우 네일</text><circle cx="490" cy="88" r="18" fill="${S.phase=='on'?'#8d5bff':'#e7dce2'}"/></svg>`}
+function pic(){
+ if(S.step==3)return lamp();
+ const sp=S.step==4?[[70,120,26],[540,130,30],[160,70,16],[470,60,18],[560,330,18],[40,470,16]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y})"><polygon class="tw" style="animation-delay:${-i*.35}s" fill="#fff" points="${star(r,.28,4)}"/></g>`).join(''):'';
+ return `<svg class="main" viewBox="${vb.join(' ')}" role="img" aria-label="네일아트를 하는 손">${sp}<ellipse cx="320" cy="596" rx="230" ry="60" fill="#0001"/><rect x="110" y="548" width="420" height="600" rx="44" fill="#fff"/><path stroke="#ffb0c8" stroke-width="7" d="M112 586H528"/>${S.step<4?bottle(S.step==1?S.color:S.dc,488,470,.95):''}${hand(S.nails,S,'h',S.step<3)}${S.step<4?bottle('#66d1bd',6,506,.75):''}</svg>`}
+function view(){const [,x,y,a,l]=F[S.sel],r=a*Math.PI/180,k=l-26,cx=x+Math.sin(r)*k,cy=y-Math.cos(r)*k;return S.step==2&&S.zoom?[cx-75,cy-86,150,160]:[0,-40,600,680]}
+function zoomTo(){cancelAnimationFrame(vraf);const to=view(),from=vb,t0=performance.now(),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const f=t=>{const p=slow?Math.min(1,Math.max(0,(t-t0)/350)):1,e=p*(2-p);vb=from.map((v,i)=>v+(to[i]-v)*e);if(S.step!=3)$('#pic svg')?.setAttribute('viewBox',vb.join(' '));if(p<1)vraf=requestAnimationFrame(f)};f(t0)}
+const guest=()=>{const g=GUEST[S.guest];return `<div class="guest">${face(g)}<h3>${g.n}</h3><p>“${g.s}”</p><ul>${g.c.map(([t,f])=>`<li>${tick(f(S.nails))}${t}</li>`).join('')}</ul></div>`};
+const B=(id,act,val,txt,on,x='')=>`<button id="${id}" data-a="${act}" data-v="${val}"${on===undefined?'':` aria-pressed="${!!on}"`} ${x}>${txt}</button>`;
+const swDots=(p,act,cur)=>`<div class="dots">${DC.map((c,i)=>B(p+i,act,c,'',cur==c,`style="background:${c}" aria-label="꾸미기 색 ${i+1}"`)).join('')}</div>`;
+const gDots=(p,act,cur)=>`<div class="dots">${COL.map(([n,c],i)=>B(p+i,act,c,'',cur==c,`style="background:${c}" aria-label="${n}" title="${n}"`)).join('')}</div>`;
+const gPrev=(i,a,b,d)=>`<svg viewBox="-28 -26 56 94">${nail({color:a,pat:'none',items:[],gr:{a,b,d}},62,S.shape,'g'+i)}</svg>`;
+const widths=()=>`<div class="row">${[[1.6,'얇게'],[3,'보통'],[6,'굵게']].map(([v,t],i)=>B('w'+i,'bw',v,t,S.bw==v)).join('')}</div>`;
+const fing=()=>`<div class="fing">${F.map((f,i)=>B('f'+i,'sel',i,mini(S.nails[i],i,'m',S)+f[0],S.sel==i)).join('')}</div>`;
+const P={
+1:()=>`<h2>색을 골라 발라요</h2>${guest()}<div class="row">${B('gn','guest','','다른 손님 만나기')}</div>
+<div class="sw">${COL.map(([n,c],i)=>B('c'+i,'color',c,`<svg viewBox="-4 0 108 156">${bottle(c,0,0).replace(/<text.*?<\/text>/,'').replace(/<ellipse[^>]*>/,'')}<rect y="62" width="100" height="90" rx="24" fill="none" stroke="#0003" stroke-width="3"/></svg>`,S.color==c,`aria-label="${n}" title="${n}"`)).join('')}</div>
+<label class="mk"><input type="color" id="mix" value="${S.color}"> 원하는 색 직접 만들기</label>
+<div class="row">${B('all','all','','다섯 손가락 모두 바르기')}${B('un','undo','','되돌리기',undefined,hist.length?'':'disabled')}</div>
+<h3>손톱 모양</h3><div class="row">${Object.entries(SHAPE).map(([k,t])=>B('s-'+k,'shape',k,t,S.shape==k)).join('')}</div>
+<h3>손 색</h3><div class="dots">${SKIN.map((c,i)=>B('k'+i,'skin',i,'',S.skin==i,`style="background:${c}" aria-label="손 색 ${i+1}"`)).join('')}</div>
+${B('go','step',2,'다음: 꾸미기',undefined,'class="go"')}`,
+2:()=>`<h2>손톱을 꾸며요</h2>${fing()}<div class="row">${[['st','스티커'],['pt','무늬'],['gr','그러데이션'],['ln','선 긋기'],['br','붓 그리기']].map(([k,t])=>B('t-'+k,'tool',k,t,S.tool==k)).join('')}</div>
+${S.tool=='st'?`<div class="pick">${Object.entries(ST).map(([k,[t,f]])=>B('i-'+k,'stick',k,ic(f(S.dc=='#f0468a'?'#b01257':S.dc))+t,S.stick==k)).join('')}</div>${swDots('d','dc',S.dc)}<div class="row">${[[.75,'작게'],[1.1,'보통'],[1.7,'크게']].map(([v,t],i)=>B('z'+i,'size',v,t,S.size==v)).join('')}</div>${B('mid','mid','','손톱 가운데에 붙이기')}`
+:S.tool=='pt'?`<div class="pick">${Object.entries(PT).filter(([k])=>k!='grad').map(([k,[t,f]])=>B('p-'+k,'pat',k,`<svg viewBox="-28 -26 56 94">${nail({color:S.nails[S.sel].color||'#e58aa6',pat:k,pc:S.nails[S.sel].pc,items:[]},62,S.shape,'q'+k)}</svg>`+t,S.nails[S.sel].pat==k)).join('')}</div>${swDots('e','pc',S.nails[S.sel].pc)}`
+:S.tool=='gr'?(()=>{const g=S.nails[S.sel].gr;return `<p>두 가지 색이 자연스럽게 섞이는 디자인이에요. 색을 고르면 바로 칠해져요.</p><div class="pick">${GP.map(([t,a,b],i)=>B('gp'+i,'gp',i,gPrev(i,a,b,S.gd)+t,g&&g.a==a&&g.b==b)).join('')}${B('gx','gx','','<svg viewBox="-28 -26 56 94">'+nail({color:S.nails[S.sel].color,pat:'none',items:[]},62,S.shape,'gx')+'</svg>없음',!g)}</div><h3>시작 색</h3>${gDots('ga','ga',S.ga)}<h3>끝 색</h3>${gDots('gb','gb',S.gb)}<h3>섞이는 방향</h3><div class="row">${Object.entries(GD).map(([k,[t]])=>B('gd-'+k,'gd',k,t,S.gd==k)).join('')}</div>`})()
+:S.tool=='ln'?`<p>손톱 위를 누른 채 쭉 끌면 선이 그어져요.</p><div class="row">${Object.entries(LK).map(([k,t])=>B('l-'+k,'lk',k,t,S.lk==k)).join('')}</div>${swDots('d','dc',S.dc)}${widths()}<h3>한 번에 긋기</h3><div class="row">${B('q1','quick','h','가로선')}${B('q2','quick','v','세로선')}${B('q3','quick','d','대각선')}</div>`
+:`<p>붓 색과 굵기를 고르고, 손톱 위에 손가락이나 마우스로 자유롭게 그려요.</p>${swDots('d','dc',S.dc)}${widths()}`}
+<div class="row">${B('un','undo','','되돌리기',undefined,hist.length?'':'disabled')}${B('er','erase','','꾸미기 지우기')}${B('cp','copy','','다섯 손톱 똑같이')}</div>
+${guest()}${B('go','step',3,'다음: 굽기',undefined,'class="go"')}`,
+3:()=>{const none=!S.nails.some(n=>n.color),ph=S.phase;return `<h2>램프에 구워요</h2><p>젤 네일은 불이 아니라 <b>빛</b>으로 구워요. 특별한 빛을 받으면 말랑한 젤이 단단해져요.</p>
+<h3>마무리 젤 고르기</h3><div class="row">${B('tp1','top','shine','반짝반짝 유광',S.top=='shine',ph=='on'?'disabled':'')}${B('tp2','top','matte','보송보송 무광',S.top=='matte',ph=='on'?'disabled':'')}</div>
+${none?`<p>아직 색을 바른 손톱이 없어요. 먼저 색을 발라 주세요.</p>${B('go','step',1,'색 바르러 가기',undefined,'class="go"')}`:ph=='out'?B('go','in','','램프에 손 넣기',undefined,'class="go"'):ph=='in'?B('go','on','','빛 켜기',undefined,'class="go"'):ph=='on'?B('go','','','굽는 중… 손을 움직이지 마세요',undefined,'class="go" disabled'):B('go','step',4,'완성 작품 보기',undefined,'class="go"')}
+<h3>젤 속을 크게 보면?</h3><svg id="mol" viewBox="0 0 320 110" role="img" aria-label="젤 알갱이가 서로 연결되는 그림">${mol()}</svg><p id="molt">${ph=='done'?'알갱이들이 서로 손을 잡고 단단해졌어요!':'지금은 알갱이들이 따로따로 떨어져 있어서 말랑해요.'}</p><p class="small">진짜 램프는 보통 30초~1분쯤 비춰요. 여기서는 10초로 줄였어요.</p>`},
+4:()=>{const g=GUEST[S.guest],ok=g.c.filter(c=>c[1](S.nails)).length,all=ok==g.c.length;return `<h2>완성! 멋진 네일아티스트네요</h2><div class="guest">${face(g)}<h3>${g.n}</h3><p>“${all?'제가 부탁한 그대로예요. 정말 고마워요!':'예뻐요! 다음에는 부탁한 것도 모두 넣어 주세요.'}”</p><ul>${g.c.map(([t,f])=>`<li>${tick(f(S.nails))}${t}</li>`).join('')}</ul></div>
+<label for="nm">네일아티스트 별명<input type="text" id="nm" maxlength="10" autocomplete="off" value="${esc(S.name)}"></label><label for="tt">작품 이름<input type="text" id="tt" maxlength="16" autocomplete="off" value="${esc(S.title)}"></label>
+${B('hang','hang','',S.hung?'전시했어요':'작품 전시하기',undefined,'class="go"'+(S.hung?' disabled':''))}<p>왼쪽이나 위쪽의 손을 휴대폰으로 찍어 간직해도 좋아요.</p><div class="row">${B('ed','step',2,'다시 꾸미기')}${B('nx','next','','다음 친구 시작하기')}</div>`}};
+const MP=Array.from({length:21},(_,i)=>[28+(i%7)*44+(i*13%11-5),24+(i/7|0)*31+(i*17%13-6)]),ML=[];MP.forEach((p,i)=>{if(i%7<6)ML.push([i,i+1]);if(i<14)ML.push([i,i+7])});ML.sort((a,b)=>(a[0]*7+a[1]*3)%11-(b[0]*7+b[1]*3)%11);
+const mol=()=>ML.map(([a,b])=>`<line x1="${MP[a][0]}" y1="${MP[a][1]}" x2="${MP[b][0]}" y2="${MP[b][1]}" stroke="#8d5bff" stroke-width="5" opacity="${S.phase=='done'?1:0}"/>`).join('')+MP.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#f0468a"/>`).join('');
+const TIP=()=>S.step==1?'색을 고르고 손톱을 콕 눌러요':S.step==2?(!S.zoom?'꾸밀 손톱을 콕 눌러요':S.tool=='st'?'손톱 위를 누르면 스티커가 붙어요':S.tool=='pt'?'마음에 드는 무늬를 골라요':S.tool=='gr'?'섞고 싶은 두 색을 골라요':S.tool=='ln'?'손톱 위를 누른 채 쭉 끌어요':'손톱 위에 그림을 그려요'):S.step==3?({out:'손을 램프에 넣어 볼까요?',in:'이제 빛을 켜요',on:'빛으로 굽는 중!',done:'단단하게 다 구워졌어요'})[S.phase]:(S.title||'나의 네일')+(S.name?' · '+S.name:'');
+function tip(){$('#tip span').textContent=TIP()}
+function render(){const id=document.activeElement?.id;
+ $('#steps').innerHTML=['색 고르기','꾸미기','굽기','완성'].map((t,i)=>`<li>${B('n'+(i+1),'step',i+1,t,undefined,(S.step==i+1?'aria-current="step"':'')+(i==3&&!S.cured||S.phase=='on'?' disabled':''))}</li>`).join('');
+ $('#pic').style.height='100%';$('#pic').innerHTML=pic();$('#panel').innerHTML=P[S.step]();$('#back').hidden=!(S.step==2&&S.zoom);tip();
+ if(id)document.getElementById(id)?.focus({preventScroll:true})}
+function gallery(){$('#clear').hidden=!wall.length;$('#wall').innerHTML=wall.length?wall.map((w,j)=>`<figure><svg viewBox="0 0 300 94" role="img" aria-label="네일 작품">${w.nails.map((n,i)=>`<g transform="translate(${30+i*60} 28)">${nail(n,F[i][5],w.shape,'w'+j+'_'+i,w.top)}</g>`).join('')}</svg><figcaption><b>${esc(w.title||'나의 네일')}</b><br>${esc(w.name||'이름 없는 네일아티스트')}</figcaption></figure>`).join(''):'<p class="no">아직 전시된 작품이 없어요. 네일을 완성하고 첫 번째 작품을 걸어 보세요!</p>'}
+const save=()=>{try{localStorage.setItem('jiu-nail-wall',JSON.stringify(wall))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(S.nails));if(hist.length>60)hist.shift();S.cured=false;S.hung=false;S.phase='out'};
+const grad=()=>{push();const n=S.nails[S.sel];n.gr={a:S.ga,b:S.gb,d:S.gd};n.color||=S.ga};
+const add=(x,y)=>{push();S.nails[S.sel].items.push({id:S.stick,x:+x.toFixed(1),y:+y.toFixed(1),s:S.size,c:S.dc})};
+function bake(){S.phase='on';render();const t0=performance.now(),L=document.querySelectorAll('#mol line');$('#glow').setAttribute('opacity',.75);$('#beam').setAttribute('opacity',1);$('#leds').setAttribute('fill','#fff');$('#molt').textContent='빛을 받은 알갱이들이 하나둘 손을 잡아요.';
+ const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/10000));$('#sec').textContent=Math.ceil(60*(1-p))+'초';L.forEach((l,i)=>l.setAttribute('opacity',p*L.length>i?1:0));if(p<1)raf=requestAnimationFrame(f);else{S.phase='done';S.cured=true;render();const h=$('#lhand');h.style.transform='translate(110px,176px) scale(.64)';h.getBoundingClientRect();h.style.transform='translate(110px,440px) scale(.64)'}};raf=requestAnimationFrame(f)}
+const A={
+step:v=>{S.step=+v;S.zoom=S.step==2;if(S.step==3&&S.phase!='done')S.phase='out';if(S.step==4&&!S.cured)S.step=3;vb=S.step==2?vb:[0,-40,600,680];
+ const y=$('#play').getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y})},
+guest:()=>{S.guest=(S.guest+1)%GUEST.length},color:v=>{S.color=v},shape:v=>{S.shape=v},skin:v=>{S.skin=+v},
+all:()=>{push();S.nails.forEach(n=>{n.color=S.color;n.gr=null})},undo:()=>{if(hist.length){const h=hist.pop();S.nails=JSON.parse(h);S.cured=false;S.hung=false;S.phase='out'}},
+sel:v=>{S.sel=+v;S.zoom=true},gp:v=>{[,S.ga,S.gb]=GP[v];grad()},ga:v=>{S.ga=v;grad()},gb:v=>{S.gb=v;grad()},gd:v=>{S.gd=v;const g=S.nails[S.sel].gr;if(g){S.ga=g.a;S.gb=g.b;grad()}},gx:()=>{push();S.nails[S.sel].gr=null},
+lk:v=>{S.lk=v},quick:v=>{push();S.nails[S.sel].items.push({pts:{h:[[-32,26],[32,26]],v:[[0,-24],[0,64]],d:[[-30,56],[30,-6]]}[v],c:S.dc,w:S.bw,lk:S.lk})},tool:v=>{S.tool=v;S.zoom=true},stick:v=>{S.stick=v},dc:v=>{S.dc=v},size:v=>{S.size=+v},bw:v=>{S.bw=+v},
+mid:()=>add(0,26),pat:v=>{push();S.nails[S.sel].pat=v},pc:v=>{push();S.nails[S.sel].pc=v},
+erase:()=>{push();Object.assign(S.nails[S.sel],{pat:'none',gr:null,items:[]})},copy:()=>{push();const n=JSON.stringify(S.nails[S.sel]);S.nails=S.nails.map(()=>JSON.parse(n))},
+top:v=>{S.top=v;S.hung=false;if(S.phase=='done'){S.phase='out';S.cured=false}},
+in:()=>{const h=$('#lhand');h.style.transform='translate(110px,176px) scale(.64)';S.phase='in';$('#panel').innerHTML=P[3]();tip();$('#go').focus({preventScroll:true});return 1},
+on:()=>{bake();return 1},
+hang:()=>{wall.unshift({name:S.name.trim(),title:S.title.trim(),nails:JSON.parse(JSON.stringify(S.nails)),shape:S.shape,top:S.top});wall=wall.slice(0,24);S.hung=true;save();gallery();$('#show').scrollIntoView({behavior:'smooth'})},
+next:()=>{S=fresh((S.guest+1)%GUEST.length);hist=[];vb=[0,-40,600,680];scrollTo({top:0})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!A[b.dataset.a])return;const a=b.dataset.a;if(A[a](b.dataset.v))return;render();if(['step','sel','tool'].includes(a))zoomTo();snap()});
+$('#back').onclick=()=>{S.zoom=false;render();zoomTo()};
+$('#panel').addEventListener('input',e=>{const i=e.target;if(i.id=='mix'){S.color=i.value}else if(i.id=='nm'){S.name=i.value;tip()}else if(i.id=='tt'){S.title=i.value;tip()}snap()});
+$('#panel').addEventListener('change',e=>{if(e.target.id=='mix')render()});
+const local=(g,e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());return[+p.x.toFixed(1),+p.y.toFixed(1)]};
+$('#pic').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-nail]');if(!g||S.step>2||draw||!e.isPrimary)return;const i=+g.dataset.nail;
+ if(S.step==2&&S.zoom&&i==S.sel&&(S.tool=='br'||S.tool=='ln')){e.preventDefault();push();const it={pts:[local(g,e)],c:S.dc,w:S.bw,lk:S.tool=='ln'?S.lk:''};S.nails[i].items.push(it);g.querySelector('.its').insertAdjacentHTML('beforeend',item(it));draw={g,it,el:g.querySelector('.its').lastElementChild,id:e.pointerId}}});
+$('#pic').addEventListener('click',e=>{const g=e.target.closest('[data-nail]');if(!g||S.step>2)return;const i=+g.dataset.nail;
+ if(S.step==1){push();S.sel=i;S.nails[i].color=S.color;S.nails[i].gr=null;render()}
+ else if(!S.zoom||i!=S.sel){S.sel=i;S.zoom=true;render();zoomTo()}
+ else if(S.tool=='st'){add(...local(g,e));render()}snap()});
+addEventListener('pointermove',e=>{if(!draw||e.pointerId!=draw.id)return;const q=local(draw.g,e);if(draw.it.lk)draw.it.pts[1]=q;else if(draw.it.pts.length<600)draw.it.pts.push(q);draw.el.setAttribute('d',dOf(draw.it))});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(draw&&e.pointerId==draw.id){const p=draw.it.pts;if(draw.it.lk&&(p.length<2||Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])<3))S.nails=JSON.parse(hist.pop());draw=null;setTimeout(()=>{render();snap()})}});
+let arm=0;$('#clear').onclick=e=>{const b=e.currentTarget;if(!arm){b.textContent='정말 모두 지울까요? 한 번 더 누르기';arm=setTimeout(()=>{arm=0;b.textContent='전시 비우기'},4000);return}clearTimeout(arm);arm=0;b.textContent='전시 비우기';wall=[];save();gallery()};
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({S,hist}));
+const start=d=>{S=d?.S?.nails?{...fresh(0),...d.S}:fresh(0);hist=d?.hist||[];if(S.phase=='on'||S.phase=='in')S.phase='out';vb=view();render();gallery()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
